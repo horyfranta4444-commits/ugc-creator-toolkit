@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UGC Creator Toolkit</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#10111b;color:#fff;font-family:Arial,sans-serif;padding:30px}
+main{max-width:750px;margin:auto}
+h1{font-size:34px}
+p{color:#aaa;line-height:1.6}
+.card{background:#1d2030;padding:24px;border-radius:16px;margin-top:22px}
+label{display:block;margin:16px 0 8px}
+input,select{width:100%;padding:13px;border-radius:8px;border:1px solid #444;background:#292d40;color:white;font-size:16px}
+button{background:#9272ff;color:white;border:0;padding:14px 22px;border-radius:9px;font-weight:bold;margin-top:20px;cursor:pointer}
+#output{white-space:pre-wrap;line-height:1.7;color:#eee}
+</style>
+</head>
+<body>
+<main>
+<h1>UGC Creator Toolkit 🚀</h1>
+<p>Your creative workspace for better UGC advertisements.</p>
+
+<div class="card">
+<h2>Create your ad concept</h2>
+
+<label>Product or brand</label>
+<input id="product" placeholder="e.g. Skincare product">
+
+<label>Target audience</label>
+<input id="audience" placeholder="e.g. Young adults">
+
+<label>Platform</label>
+<select id="platform">
+<option>TikTok</option>
+<option>Instagram Reels</option>
+<option>YouTube Shorts</option>
+</select>
+
+<label>Ad style</label>
+<select id="style">
+<option>Authentic and friendly</option>
+<option>Funny</option>
+<option>Professional</option>
+<option>Storytelling</option>
+</select>
+
+<button onclick="generate()">Generate ad concept</button>
+</div>
+
+<div class="card">
+<h2>Your creative ideas</h2>
+<div id="output">Your generated ideas will appear here.</div>
+<button onclick="copyText()">Copy ideas</button>
+</div>
+</main>
+
+<script>
+function generate(){
+const product=document.getElementById('product').value.trim();
+const audience=document.getElementById('audience').value.trim();
+const platform=document.getElementById('platform').value;
+const style=document.getElementById('style').value;
+
+if(!product||!audience){
+alert("Please enter a product and target audience.");
+return;
+}
+
+const hooks=[
+"Have you ever wondered if there is a better way?",
+"Here is something I wish I had discovered earlier.",
+"Let me show you something interesting.",
+"Looking for a new way to improve your daily routine?"
+];
+
+const hook=hooks[Math.floor(Math.random()*hooks.length)];
+
+const result=`UGC AD CONCEPT
+
+Product: ${product}
+Audience: ${audience}
+Platform: ${platform}
+Style: ${style}
+
+HOOK:
+${hook}
+
+VIDEO STRUCTURE:
+
+1. HOOK (0-3 seconds)
+Grab attention with an interesting opening.
+
+2. PRODUCT INTRODUCTION (3-8 seconds)
+Introduce ${product} naturally.
+
+3. MAIN CONTENT (8-20 seconds)
+Explain the product's features and demonstrate it.
+Use authentic footage and your own honest experience.
+
+4. CALL TO ACTION (20-30 seconds)
+Invite viewers to learn more about ${product}.
+
+CREATOR NOTES:
+- Keep the video natural.
+- Use good lighting.
+- Add clear captions.
+- Make the content relevant to ${audience}.
+- Only make claims you can honestly support.`;
+
+document.getElementById('output').textContent=result;
+}
+
+function copyText(){
+const text=document.getElementById('output').textContent;
+navigator.clipboard.writeText(text);
+}
+</script>
+</body>
+</html>
